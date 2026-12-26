@@ -1,0 +1,5 @@
+---
+layout: null
+permalink: /agent-skills/reading-jesus/SKILL.md
+---
+{% include_relative agent-skills/reading-jesus/SKILL.md %}

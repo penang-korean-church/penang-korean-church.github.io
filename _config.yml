@@ -71,4 +71,5 @@ exclude:
   - vendor
   - README.md
   - docs
+  - agent-skills/reading-jesus/SKILL.md
   - gkc-home.png
