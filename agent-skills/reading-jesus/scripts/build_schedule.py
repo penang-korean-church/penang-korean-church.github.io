@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """리딩지저스 공식 유튜브 재생목록을 읽어 references/schedule.md 를 다시 만듭니다.
 
-사용: python3 scripts/build_schedule.py [--start 2027-01-03] [--skip 2027-07-25 2027-08-01 ...]
-  --start  1주차가 시작하는 주일 (기본 2027-01-03, 페낭한인교회)
+사용: python3 scripts/build_schedule.py [--start 2027-01-31] [--skip 2027-07-25 2027-08-01 ...]
+  --start  1주차가 시작하는 주일 (기본 2027-01-31, 페낭한인교회)
   --skip   통독을 쉬는 주일 날짜들. 그 주는 건너뛰고 다음 주일부터 이어서 셉니다.
 
 영상이 바뀌거나 교회가 쉬는 주를 정하면 이 스크립트를 다시 돌리면 됩니다.
@@ -41,7 +41,7 @@ def videos(pid):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--start", default="2027-01-03")
+    ap.add_argument("--start", default="2027-01-31")
     ap.add_argument("--skip", nargs="*", default=[])
     a = ap.parse_args()
     start = dt.date.fromisoformat(a.start)
@@ -61,9 +61,11 @@ def main():
     if len(days) != 270:
         raise SystemExit(f"매일 오디오가 {len(days)}개입니다 (270개여야 45주 x 6일). 재생목록이 바뀌었는지 확인하세요.")
 
-    sundays, d = [], start
+    sundays, breaks, d = [], {}, start
     while len(sundays) < 45:
-        if d not in skip:
+        if d in skip:
+            breaks.setdefault(len(sundays), []).append(d)  # 이 쉬는 주는 len(sundays)+1 주차 앞에 옴
+        else:
             sundays.append(d)
         d += dt.timedelta(weeks=1)
 
@@ -76,6 +78,13 @@ def main():
         "- 이 파일은 scripts/build_schedule.py 로 공식 재생목록에서 만든 것입니다. 링크를 손으로 고치지 마세요.", "",
     ]
     for k, sun in enumerate(sundays):
+        if k in breaks:
+            b = breaks[k]
+            lines += [
+                f"## 쉬는 주 | {b[0].isoformat()}(주일) ~ {(b[-1] + dt.timedelta(days=6)).isoformat()}(토) | {len(b)}주, 보충읽기", "",
+                f"- 이 기간에는 새 분량이 없습니다. 밀린 분량을 마저 읽고, 다음 통독(하반기 선지서 등)을 준비합니다.",
+                f"- 다음 통독 시작: {k + 1}주차 {sun.isoformat()}(주일)", "",
+            ]
         chunk = days[6 * k:6 * k + 6]
         keys = {(c[0], c[1]) for c in chunk}
         if len(keys) != 1:
