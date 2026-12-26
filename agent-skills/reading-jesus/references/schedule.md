@@ -211,7 +211,7 @@
 | 화 | 2027-05-18 | 욥기 8-14장 | [3권 1강 2일차](https://www.youtube.com/watch?v=6omqjyWS7bk&list=PL68UlTaS5lt-qSwbWEeJSaB2GfwH35Q5x) |
 | 수 | 2027-05-19 | 욥기 15-21장 | [3권 1강 3일차](https://www.youtube.com/watch?v=QBnwQ7qPDNI&list=PL68UlTaS5lt-qSwbWEeJSaB2GfwH35Q5x) |
 | 목 | 2027-05-20 | 욥기 22-28장 | [3권 1강 4일차](https://www.youtube.com/watch?v=tiUutIOYZ_0&list=PL68UlTaS5lt-qSwbWEeJSaB2GfwH35Q5x) |
-| 금 | 2027-05-21 | 욥기29-35장 | [3권 1강 5일차](https://www.youtube.com/watch?v=W-5wMIDtB7A&list=PL68UlTaS5lt-qSwbWEeJSaB2GfwH35Q5x) |
+| 금 | 2027-05-21 | 욥기 29-35장 | [3권 1강 5일차](https://www.youtube.com/watch?v=W-5wMIDtB7A&list=PL68UlTaS5lt-qSwbWEeJSaB2GfwH35Q5x) |
 | 토 | 2027-05-22 | 욥기 36-42장 | [3권 1강 6일차](https://www.youtube.com/watch?v=1ELa639BZmA&list=PL68UlTaS5lt-qSwbWEeJSaB2GfwH35Q5x) |
 
 ## 17주차 | 2027-05-23(주일) | 3권 2강 시편 1

@@ -8,7 +8,7 @@
 영상이 바뀌거나 교회가 쉬는 주를 정하면 이 스크립트를 다시 돌리면 됩니다.
 YouTube 재생목록 HTML의 ytInitialData(lockupViewModel)를 직접 읽습니다.
 """
-import argparse, datetime as dt, json, re, urllib.request
+import argparse, datetime as dt, json, re, time, urllib.request
 from pathlib import Path
 
 UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/124.0 Safari/537.36"
@@ -20,9 +20,16 @@ DOW = "월화수목금토"
 
 
 def videos(pid):
-    req = urllib.request.Request(f"https://www.youtube.com/playlist?list={pid}", headers={"User-Agent": UA, "Accept-Language": "ko"})
-    html = urllib.request.urlopen(req, timeout=20).read().decode("utf-8", "replace")
-    data = json.loads(re.search(r"ytInitialData\s*=\s*(\{.*?\});\s*</script>", html, re.S).group(1))
+    for attempt in range(2):  # YouTube가 가끔 다른 페이지를 주므로 한 번 더 시도
+        req = urllib.request.Request(f"https://www.youtube.com/playlist?list={pid}", headers={"User-Agent": UA, "Accept-Language": "ko"})
+        html = urllib.request.urlopen(req, timeout=20).read().decode("utf-8", "replace")
+        m = re.search(r"ytInitialData\s*=\s*(\{.*?\});\s*</script>", html, re.S)
+        if m:
+            break
+        time.sleep(3)
+    else:
+        raise SystemExit(f"재생목록 {pid} 를 읽지 못했습니다. 잠시 뒤 다시 실행하세요.")
+    data = json.loads(m.group(1))
     out = []
 
     def walk(n):
@@ -56,7 +63,8 @@ def main():
         for vid, t in videos(AUDIO[v]):
             m = re.search(r"(\d)권 (\d+)강 (\d+)일차 \| ([^|]+) \|", t)
             if m:
-                days.append((int(m.group(1)), int(m.group(2)), int(m.group(3)), m.group(4).strip(), vid))
+                rng = re.sub(r"([가-힣])(\d)", r"\1 \2", m.group(4).strip())  # 영상 제목 오타(예: 욥기29-35장) 보정
+                days.append((int(m.group(1)), int(m.group(2)), int(m.group(3)), rng, vid))
     days.sort()
     if len(days) != 270:
         raise SystemExit(f"매일 오디오가 {len(days)}개입니다 (270개여야 45주 x 6일). 재생목록이 바뀌었는지 확인하세요.")
